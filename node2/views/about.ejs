@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About – Brightpath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14213d; --ink-soft:#4a5673; --bg:#f7f9fc; --card:#ffffff;
+  --brand:#3b5bdb; --brand-dark:#2c46b3; --sun:#ffc83d; --mint:#2fbf9b; --rose:#f0657f;
+  --line:#e3e8f1; --radius:16px;
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{width:min(1160px,92%);margin-inline:auto}
+main{flex:1}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;border:2px solid transparent;cursor:pointer;transition:background .2s,transform .2s}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(247,249,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--brand);position:relative;display:block}
+.logo i::after{content:"";position:absolute;inset:8px 8px 8px 10px;background:var(--sun);clip-path:polygon(0 0,100% 50%,0 100%)}
+.links{display:flex;gap:24px;font-weight:600;color:var(--ink-soft)}
+.links a{padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.links a:hover,.links a.active{color:var(--brand);border-color:var(--brand)}
+.nav-cta{display:flex;gap:14px;align-items:center}
+.nav-cta .btn{padding:9px 20px}
+.burger{display:none;background:none;border:0;width:42px;height:42px;cursor:pointer}
+.burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px auto;transition:.25s}
+
+/* page title */
+.page-head{padding:60px 0 36px;background:radial-gradient(circle at 90% 0,#e4ebff 0,transparent 50%),var(--bg)}
+.crumbs{font-size:.9rem;color:var(--ink-soft);margin-bottom:14px}
+.crumbs a:hover{color:var(--brand)}
+.page-head h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:800}
+.page-head p{color:var(--ink-soft);max-width:58ch;margin-top:10px}
+
+/* content sections */
+.content-sec{padding:40px 0 80px}
+.f-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 14px 30px rgba(20,33,61,.09);transform:translateY(-3px)}
+.card .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;color:#fff;font-weight:800;font-size:1.2rem}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{color:var(--ink-soft);font-size:.95rem}
+
+/* team */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;margin-top:20px}
+.member{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;text-align:center;transition:box-shadow .2s,transform .2s}
+.member:hover{box-shadow:0 14px 30px rgba(20,33,61,.1);transform:translateY(-3px)}
+.member .pic{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font-size:1.7rem;font-weight:800;color:#fff}
+.member h3{font-size:1.15rem}
+.member .role{color:var(--brand);font-weight:600;font-size:.92rem;margin-top:2px}
+.member p{color:var(--ink-soft);font-size:.92rem;margin-top:10px}
+
+/* privacy */
+.privacy-wrap{max-width:820px}
+.updated{color:var(--ink-soft);font-size:.92rem;margin-bottom:20px}
+details{border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-top:14px;background:var(--card)}
+summary{font-weight:700;cursor:pointer;font-size:1.05rem}
+details p{margin-top:10px;color:var(--ink-soft)}
+
+/* register form */
+.form-wrap{max-width:520px;margin:40px auto 80px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px;box-shadow:0 18px 40px rgba(20,33,61,.08)}
+.form-wrap h1{font-size:1.9rem;font-weight:800;margin-bottom:6px}
+.form-wrap .sub{color:var(--ink-soft);margin-bottom:24px;font-size:.95rem}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);transition:border-color .2s}
+.field input:focus,.field select:focus{border-color:var(--brand);background:#fff;outline:none}
+.form-wrap .btn-primary{width:100%;padding:14px;margin-top:6px;font-size:1rem}
+.form-foot{text-align:center;margin-top:18px;font-size:.9rem;color:var(--ink-soft)}
+.form-foot a{color:var(--brand);font-weight:600}
+#formMsg{margin-top:14px;font-weight:600;font-size:.92rem;text-align:center;min-height:1.4em}
+#formMsg.ok{color:#14816a}
+#formMsg.err{color:#c92a2a}
+
+/* footer */
+.site{background:#0e1830;color:#aeb9d4;padding:60px 0 30px;margin-top:auto}
+.f-top{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:36px}
+.site h4{color:#fff;margin-bottom:12px}
+.site li{list-style:none;margin:8px 0}
+.site a:hover{color:#fff}
+.copy{margin-top:44px;padding-top:22px;border-top:1px solid #243155;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.9rem}
+
+@media(max-width:900px){
+  .f-grid{grid-template-columns:1fr}
+  .f-top{grid-template-columns:1fr 1fr}
+  .burger{display:block}
+  .links,.nav-cta .login{display:none}
+  .links.open{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:#fff;padding:20px 4%;border-bottom:1px solid var(--line);gap:16px}
+  .burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="home.html" class="logo"><i></i>Brightpath</a>
+    <nav class="links" id="menu" aria-label="Main">
+      <a href="home.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="about.html" class="active">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="team.html">Team</a>
+      <a href="register.html">Register</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="register.html" class="btn btn-primary">Sign up free</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="home.html">Home</a> / About</p>
+    <h1>About Brightpath</h1>
+    <p>We started Brightpath to make practical learning simple and affordable. Built for people who study after work, between classes, or on the commute.</p>
+  </div>
+</section>
+<section class="content-sec">
+  <div class="wrap">
+    <h2>Why learners choose us</h2>
+    <div class="f-grid">
+      <div class="card">
+        <div class="ic" style="background:var(--brand)">⏱</div>
+        <h3>Lessons under 10 minutes</h3>
+        <p>Short videos with quick quizzes, so you can learn in any gap in your day.</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:var(--mint)">🎓</div>
+        <h3>Learn from practitioners</h3>
+        <p>Instructors are working engineers, designers, and managers who teach what they use every day.</p>
+      </div>
+      <div class="card">
+        <div class="ic" style="background:var(--rose)">✓</div>
+        <h3>Certificates employers know</h3>
+        <p>Finish a course, share your certificate on LinkedIn, and show real project work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site">
+  <div class="wrap">
+    <div class="f-top">
+      <div><a href="home.html" class="logo" style="color:#fff"><i></i>Brightpath</a><p style="margin-top:14px;max-width:34ch">Practical online learning for people who want to grow, one lesson at a time.</p></div>
+      <div><h4>Learn</h4><ul><li><a href="courses.html">Courses</a></li><li><a href="courses.html">Tech</a></li><li><a href="courses.html">Design</a></li><li><a href="courses.html">Business</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="team.html">Team</a></li><li><a href="register.html">Register</a></li></ul></div>
+      <div><h4>Support</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="home.html#join">Contact</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 Brightpath Learning Pvt. Ltd.</span><span>Made for curious people everywhere</span></div>
+  </div>
+</footer>
+<script>
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+if(burger&&menu){
+  burger.addEventListener('click',()=>{
+    const open=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open);
+  });
+}
+</script>
+
+</body>
+</html>
