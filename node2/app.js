@@ -1,28 +1,24 @@
 const express=require("express")
 const cookieParser = require("cookie-parser");
 const fs=require("fs")
+const path=require("path")
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt')
 
-const about = fs.readFileSync('about.html', 'utf-8');
-const courses = fs.readFileSync('courses.html', 'utf-8');
-const home = fs.readFileSync('home.html', 'utf-8');
-const team = fs.readFileSync('team.html', 'utf-8');
-const privacy = fs.readFileSync('privacy.html', 'utf-8');
-const register = fs.readFileSync('register.html', 'utf-8');
 const coursedata = fs.readFileSync('data.json', 'utf-8');
 const teamdata=fs.readFileSync('teamdata.json','utf-8');
-const login = fs.readFileSync("login.html", "utf-8");
 const users = fs.readFileSync("user.json","utf-8");
 const order = fs.readFileSync('orders.json','utf-8');
-const profilepage= fs.readFileSync('profile.html','utf-8')
 const postlogin = require('./controlers/postlogin.js');
 
 
 const chabi = "helloooo"
 
 const server=express();
-let port=3000;
+let port=5000;
+
+server.set("view engine", "ejs");
+server.set("views", path.join(__dirname, "views"));
 
 server.use(express.json());
 
@@ -55,17 +51,9 @@ server.use('/home',(req,res,next)=>{
 // }))
 
 
-server.use('/courses',(req,res,next)=>{
-    let token = req.cookies.jwttoken;
-    let usercookiedetails = jwt.verify(token,chabi)
-    console.log(usercookiedetails)
-    usercookiedetails.useremail 
-    res.send(courses);
-})
-
 // GET login page
 server.get("/login", (req, res) => {
-    res.send(login);
+    res.render("login");
 });
 // POST registration
 server.post("/register", (req, res) => {
@@ -108,23 +96,29 @@ server.post("/login", postlogin);
 //     }
 // });
 server.get(['/', '/home'], (req, res) => {
-  res.send(home);
+  res.render("home");
 });
 server.get('/about',(req,res)=>{
-    res.send(about)
+    res.render("about")
 })
 server.get('/courses',(req,res)=>{
-    res.send(courses)
+    let instructors = JSON.parse(teamdata);
+    let courses = JSON.parse(coursedata).map(course => ({
+        ...course,
+        instructor: instructors.find(member => member.id == course.instructor)
+    }));
+    res.render("courses", { courses })
 })
 server.get('/privacy',(req,res)=>{
-    res.send(privacy)
+    res.render("privacy")
 })
 server.get('/register',(req,res)=>{
-    res.send(register)
+    res.render("register")
 })
 server.get('/team',(req,res)=>{
-    res.send(team)
+    res.render("team")
 })
+
 server.post('/createorder',(req,res)=>{
     // let userid = 3
     // let courseid = req.body.courseid
@@ -151,10 +145,15 @@ server.post('/createorder',(req,res)=>{
 })
 
 server.get('/getdata',(req,res)=>{
-    res.send(JSON.parse(coursedata));
+    res.json(JSON.parse(coursedata));
 })
 server.get("/profile",(req,res)=>{
-    res.send(profilepage)
+    // res.render("profile")
+    let token = jwt.verify(req.cookies.jwttoken,chabi);
+    let userarr = JSON.parse(users).find(usr=>usr.email == token.useremail);
+
+
+    res.render("profile.ejs",{user:userarr})
 })
 server.get('/sendprofiledetails',(req,res)=>{
     let sendkarnewalaobject={

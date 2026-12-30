@@ -6,6 +6,13 @@
     <title>Document</title>
 </head>
 <body>
+    <h1>Profile</h1>
+    <p>Welcome, <%= user.name %>!</p>
+    <h2>Enrolled Courses</h2>
+        <% enrolledcourses.forEach((course) => { %>
+        <h3><%= course.coursedetails.name %></h3>
+        <!-- <p><%= course.coursedetails.description %></p> -->
+        <% }); %>
     <script>
         fetch('/sendprofiledata').then((res)=>{
             return res.json()
